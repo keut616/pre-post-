@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ບົດສະຫຼຸບການຝຶກອົບຮົມ - Data Quality</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+/* --- 1. THE SETUP & CORE DESIGN --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+    display: grid;
+    gap: 30px;
+    grid-template-columns: 1fr;
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 0;
+    place-items: center;
+}
+
+.slide-container {
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Noto Sans Lao', sans-serif;
+    height: 720px;
+    justify-content: center;
+    overflow: hidden;
+    padding: 60px;
+    position: relative;
+    width: 1280px;
+}
+
+/* Background Design Accents for Corporate Look */
+.slide-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(2,132,199,0.05) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    transform: translate(30%, -30%);
+    z-index: 0;
+}
+
+.slide-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(30,58,138,0.03) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    transform: translate(-30%, 30%);
+    z-index: 0;
+}
+
+.slide-container > * {
+    position: relative;
+    z-index: 1;
+}
+
+p {
+    margin: 0;
+    margin-bottom: 15px;
+}
+
+/* --- 2. CONSISTENT TYPOGRAPHY --- */
+.slide-container h1,
+.slide-container h2,
+.slide-container h3,
+.slide-container .number {
+    color: #0f172a;
+    font-weight: 700;
+    font-family: 'Poppins', 'Noto Sans Lao', sans-serif;
+    margin: 0;
+}
+
+.slide-container p,
+.slide-container li,
+.slide-container .subtitle,
+.slide-container .number-label,
+.slide-container th,
+.slide-container td,
+.slide-container .bar .label {
+    color: #475569;
+    font-family: 'Noto Sans Lao', sans-serif;
+}
+
+.slide-container h1 {
+    font-size: 58px;
+    line-height: 1.2;
+    color: #1e3a8a;
+}
+
+.slide-container .slide-title {
+    font-size: 42px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    text-align: left;
+    width: 100%;
+    color: #1e3a8a;
+    border-left: 6px solid #0284c7;
+    padding-left: 15px;
+}
+
+.slide-container h3 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #0284c7;
+}
+
+.slide-container p,
+.slide-container li,
+.slide-container td {
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.slide-container .subtitle {
+    font-size: 24px;
+    color: #64748b;
+    margin-top: 20px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.slide-container .content-area {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: center;
+    width: 100%;
+}
+
+/* --- 3. LAYOUT DEFINITIONS --- */
+
+/* Title Layout */
+.title-layout {
+    text-align: center;
+}
+.title-layout hr {
+    width: 150px;
+    border: 0;
+    height: 4px;
+    background-color: #f59e0b;
+    margin: 30px auto;
+}
+
+/* Bleed Image Layout */
+.slide-container.bleed-image-layout {
+    align-items: start;
+    display: grid;
+    gap: 50px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+}
+
+.slide-container.bleed-image-layout > .content-container {
+    padding: 60px 40px 60px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.slide-container.bleed-image-layout > .image-container {
+    height: 100%;
+    overflow: hidden;
+    width: 100%;
+}
+
+.slide-container.bleed-image-layout img.bleed-image-side {
+    display: block;
+    height: 720px;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+}
+
+/* Highlighted Numbers Layout */
+.two-column {
+    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    width: 100%;
+}
+
+.highlight-numbers-layout {
+    text-align: center;
+}
+
+.highlight-numbers-layout > div {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 50px 30px;
+    box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05);
+}
+
+.highlight-numbers-layout .number {
+    color: #0284c7;
+    font-size: 120px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.highlight-numbers-layout .number-label {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 15px;
+}
+.highlight-numbers-layout p {
+    color: #64748b;
+    font-size: 18px;
+}
+
+/* Two Column Tiled Text Layout */
+.two-column.tiled {
+    align-items: stretch;
+}
+
+.two-column.tiled > div {
+    background-color: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05);
+}
+
+.score-badge {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    font-size: 32px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* Bar Chart Layout */
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+.bar {
+    align-items: center;
+    display: flex;
+    gap: 20px;
+}
+
+.bar .label {
+    color: #1e3a8a;
+    flex: 0 0 260px;
+    font-weight: 600;
+    text-align: right;
+    font-size: 20px;
+}
+.bar .label span {
+    display: block;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 400;
+}
+
+.bar .bar-inner {
+    background-color: #e2e8f0;
+    border-radius: 8px;
+    flex-grow: 1;
+    height: 45px;
+}
+
+.bar .bar-fill {
+    align-items: center;
+    border-radius: 8px;
+    color: white;
+    display: flex;
+    font-size: 18px;
+    font-weight: 700;
+    height: 100%;
+    justify-content: flex-end;
+    padding-right: 15px;
+}
+
+/* Table Layout */
+.table-layout {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.table-layout table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.table-layout th,
+.table-layout td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 18px 24px;
+    text-align: left;
+}
+
+.table-layout th {
+    background-color: #f1f5f9;
+    color: #1e3a8a;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.table-layout tr:last-child td {
+    border-bottom: none;
+}
+.table-layout td.positive {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+/* Quote Layout (Used for Case Study Alert) */
+.quote-layout {
+    margin: 0 auto;
+    text-align: center;
+    width: 85%;
+    background-color: #fffbeb;
+    border: 2px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 50px;
+}
+
+.quote-layout h3 {
+    color: #d97706;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.quote-layout blockquote {
+    color: #1e293b;
+    font-size: 28px;
+    line-height: 1.5;
+    margin: 0 0 30px 0;
+}
+
+.quote-layout blockquote span.highlight {
+    background-color: #fef3c7;
+    color: #b45309;
+    font-weight: 600;
+    padding: 0 10px;
+    border-radius: 4px;
+}
+
+.quote-layout cite {
+    color: #b45309;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* Q&A Layout */
+.qa-layout {
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+}
+
+.qa-layout h2 {
+    font-size: 80px;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+/* --- NEW: Slide 8 Dense Grid 32 Participants Layout --- */
+.grid-32 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 40px; 
+    width: 100%;
+}
+.dense-item {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 2px 10px;
+    height: 28px; /* Slim height to fit 16 rows */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+}
+.dense-name {
+    flex: 0 0 160px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e3a8a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.dense-scores {
+    flex: 0 0 75px;
+    font-size: 12px;
+    color: #64748b;
+    text-align: right;
+    padding-right: 12px;
+}
+.dense-bar-container {
+    flex-grow: 1;
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+.dense-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+.dense-diff {
+    flex: 0 0 45px;
+    font-size: 13px;
+    text-align: right;
+    font-weight: bold;
+}
+.fill-positive { background: linear-gradient(90deg, #34d399, #059669); }
+.fill-negative { background: linear-gradient(90deg, #f87171, #dc2626); }
+.fill-neutral { background: linear-gradient(90deg, #94a3b8, #64748b); }
+
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <h1>ບົດສະຫຼຸບການປະເມີນຜົນການຝຶກອົບຮົມ</h1>
+        <hr>
+        <p class="subtitle" style="color: #0284c7; font-weight: 600; font-size: 28px;">ຫົວຂໍ້: ການກວດຄຸນນະພາບຂໍ້ມູນ (Data Quality)</p>
+        <p class="subtitle" style="margin-top: 10px;">ສະຖານທີ່: ໂຮງແຮມ ຈໍາປາສັກແກຣນ, ນະຄອນປາກເຊ, ແຂວງຈໍາປາສັກ</p>
+    </div>
+</div>
+
+<!-- Slide 2: Bleed_Image_Right -->
+<div class="slide-container bleed-image-layout" id="slide2">
+    <div class="content-container">
+        <h2 class="slide-title" style="border-left-color: #f59e0b;">ພາບລວມການຈັດຕັ້ງປະຕິບັດ</h2>
+        <div class="content-area" style="align-items: flex-start; text-align: left;">
+            <p style="font-size: 24px; color: #1e3a8a; font-weight: 600; margin-bottom: 20px;">
+                ຜູ້ເຂົ້າຮ່ວມການຝຶກອົບຮົມທັງໝົດ <span style="color: #0284c7; font-size: 36px;">46</span> ທ່ານ 
+            </p>
+            <ul style="list-style: none; padding-left: 0; display: flex; flex-direction: column; gap: 15px;">
+                <li><i class="fa-solid fa-venus" style="color: #ec4899; width: 30px;"></i> ຜູ້ເຂົ້າຮ່ວມເພດຍິງ <b>37</b> ທ່ານ (ຄິດເປັນ 80.4%), ທີ່ມາຈາກ</li>
+                <li><i class="fa-solid fa-building" style="color: #1e3a8a; width: 30px;"></i> ກະຊວງສາທາລະນະສຸກ</li>
+                <li><i class="fa-solid fa-globe" style="color: #1e3a8a; width: 30px;"></i> ອົງການ JSI ສູນກາງ ແລະ ຂັ້ນແຂວງ</li>
+                <li><i class="fa-solid fa-map-location-dot" style="color: #1e3a8a; width: 30px;"></i> ພະແນກສາທາ ແລະ ຫ້ອງການສາທາ ເຊກອງ, ສາລະວັນ, ສະຫວັນນະເຂດ</li>
+            </ul>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="photo.jpeg" alt="ຮູບພາບລວມຜູ້ເຂົ້າຮ່ວມການຝຶກອົບຮົມ">
+    </div>
+</div>
+
+<!-- Slide 3: Bar_Chart_For_Comparisons (Demographics) -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">ໂຄງປະກອບຜູ້ເຂົ້າຮ່ວມ (Participant Demographics)</h2>
+    <div class="content-area">
+        <div class="chart-container">
+            <div class="bar">
+                <div class="label">ແຂວງສາລະວັນ <span>(ຍິງ 13 ທ່ານ)</span></div>
+                <div class="bar-inner">
+                    <div class="bar-fill" style="width: 100%; background: linear-gradient(90deg, #38bdf8, #0284c7);">15 ທ່ານ</div>
+                </div>
+            </div>
+            <div class="bar">
+                <div class="label">ແຂວງສະຫວັນນະເຂດ <span>(ຍິງ 12 ທ່ານ)</span></div>
+                <div class="bar-inner">
+                    <div class="bar-fill" style="width: 86.6%; background: linear-gradient(90deg, #38bdf8, #0284c7);">13 ທ່ານ</div>
+                </div>
+            </div>
+            <div class="bar">
+                <div class="label">ແຂວງເຊກອງ <span>(ຍິງ 9 ທ່ານ)</span></div>
+                <div class="bar-inner">
+                    <div class="bar-fill" style="width: 66.6%; background: linear-gradient(90deg, #38bdf8, #0284c7);">10 ທ່ານ</div>
+                </div>
+            </div>
+            <div class="bar">
+                <div class="label">JSI ສູນກາງ ແລະ ແຂວງ <span>(ຍິງ 2 ທ່ານ)</span></div>
+                <div class="bar-inner">
+                    <div class="bar-fill" style="width: 40%; background: linear-gradient(90deg, #fcd34d, #f59e0b);">6 ທ່ານ</div>
+                </div>
+            </div>
+            <div class="bar">
+                <div class="label">ກະຊວງສາທາລະນະສຸກ <span>(ຍິງ 1 ທ່ານ)</span></div>
+                <div class="bar-inner">
+                    <div class="bar-fill" style="width: 13.3%; background: linear-gradient(90deg, #94a3b8, #475569);">2 ທ່ານ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Highlighted_Numbers -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">ອັດຕາການຕອບແບບປະເມີນ (Response Rates)</h2>
+    <div class="content-area">
+        <div class="two-column highlight-numbers-layout">
+            <div>
+                <div class="number">33</div>
+                <div class="number-label">ກ່ອນການຝຶກອົບຮົມ (Pre-test)</div>
+                <p>ຈາກທັງໝົດ 33 ທ່ານ</p>
+                <p style="color: #ec4899;"><i class="fa-solid fa-venus"></i> ຍິງ 28 ທ່ານ</p>
+            </div>
+            <div>
+                <div class="number" style="color: #f59e0b;">31</div>
+                <div class="number-label" style="color: #b45309;">ຫຼັງການຝຶກອົບຮົມ (Post-test)</div>
+                <p>ຈາກທັງໝົດ 31 ທ່ານ</p>
+                <p style="color: #ec4899;"><i class="fa-solid fa-venus"></i> ຍິງ 27 ທ່ານ</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Two_Column_Tiled_Text -->
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">ຜົນຄະແນນສະເລ່ຍ (Average Scores)</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div>
+                <h3 style="color: #1e3a8a;">ປະເມີນກ່ອນການຝຶກ</h3>
+                <p>ຄະແນນພື້ນຖານກ່ອນການຮຽນຮູ້ ເຊິ່ງສະທ້ອນເຖິງຄວາມເຂົ້າໃຈເບື້ອງຕົ້ນຂອງນັກສໍາມະນາກອນ.</p>
+                <div class="score-badge" style="background-color: #f1f5f9; color: #475569;">13.78 (68.9%)</div>
+            </div>
+            <div style="border: 2px solid #0284c7; background-color: #f0f9ff;">
+                <h3 style="color: #0284c7;">ປະເມີນຫຼັງການຝຶກ</h3>
+                <p>ຄະແນນລວມສະເລ່ຍພາຍຫຼັງການຝຶກອົບຮົມ ໂດຍມີອັດຕາການເຕີບໂຕສະເລ່ຍເພີ່ມຂຶ້ນ <b>+5.9%</b>.</p>
+                <div class="score-badge">14.96 (74.8%)</div>
+            </div>
+        </div>
+        <p style="margin-top: 30px; font-size: 18px; color: #64748b; font-style: italic;">
+            *ໝາຍເຫດ: ຄະແນນສະເລ່ຍຫຼັງການຝຶກ ໄດ້ຮັບຜົນກະທົບຈາກຂໍ້ມູນທີ່ຂາດຫາຍ (Missing Data) ເນື່ອງຈາກມີບາງທ່ານບໍ່ໄດ້ສົ່ງແບບຟອມ.
+        </p>
+    </div>
+</div>
+
+<!-- Slide 6: Table -->
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">ຕົວຢ່າງຄຳຖາມທີ່ມີການປັບປຸງດີເດັ່ນ</h2>
+    <div class="content-area">
+        <div class="table-layout">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 55%;">ເນື້ອຫາຄຳຖາມກ່ຽວກັບການກວດຄຸນນະພາບຂໍ້ມູນ</th>
+                        <th>% ຖືກຕ້ອງ (ກ່ອນ)</th>
+                        <th>% ຖືກຕ້ອງ (ຫຼັງ)</th>
+                        <th>ສ່ວນຕ່າງ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ການຕັດສິນໃຈຍົກເລີກຂະບວນການທີ່ສ້າງວຽກຊໍ້າຊ້ອນ ຈັດຢູ່ໃນຂັ້ນຕອນໃດ?</td>
+                        <td>18.1%</td>
+                        <td>57.5%</td>
+                        <td class="positive">+39.4% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    </tr>
+                    <tr>
+                        <td>ຄວາມລົ້ມເຫຼວລະຫວ່າງ ປຶ້ມສັກຢາ ກັບ ປຶ້ມບັນທຶກສາງ (ຫຼອດຢາຂັດແຍ້ງກັນ)</td>
+                        <td>33.3%</td>
+                        <td>60.6%</td>
+                        <td class="positive">+27.3% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    </tr>
+                    <tr>
+                        <td>ຄົນເຈັບ "ເພດຊາຍ" ແຕ່ບັນທຶກວ່າ "ຖືພາ" ແມ່ນຕົວຢ່າງຂອງຄວາມຜິດພາດໃດ?</td>
+                        <td>69.6%</td>
+                        <td>90.9%</td>
+                        <td class="positive">+21.2% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    </tr>
+                    <tr>
+                        <td>ຜົນກະທົບຈາກຄວາມບໍ່ທັນເວລາໃນການລາຍງານຂໍ້ມູນ (Poor timeliness)</td>
+                        <td>21.2%</td>
+                        <td>39.3%</td>
+                        <td class="positive">+18.2% <i class="fa-solid fa-arrow-trend-up"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 7: Custom Quote (Anomaly Alert) -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title" style="border-left-color: #ef4444; color: #b91c1c;"> ຂໍ້ມູນທີ່ຂາດຫາຍ (Missing Data)</h2>
+    <div class="content-area">
+        <div class="quote-layout">
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> ສິ່ງທ້າທາຍຂອງການນໍາໄຊ້ KOBO!</h3>
+            <blockquote>
+                ໃນຈໍານວນຜູ້ເຂົ້າຮ່ວມ, ມີນັກສໍາມະນາກອນ <span class="highlight">2 ທ່ານ</span> ທີ່ສົ່ງແບບຟອມຫຼັງການຝຶກອົບຮົມບໍ່ສໍາເລັດ ເຮັດໃຫ້ລະບົບບັນທຶກຄະແນນເປັນ 0.
+            </blockquote>
+            <cite>ລາຍຊື່: ທ່ານ ສີປານ ສີວິໄລພອນ & ທ່ານ ສຸວັນທາ ແສງສະຫວ່າງອຸໄທ</cite>
+            
+            <div style="text-align: left; margin-top: 25px; background-color: #fee2e2; padding: 20px; border-radius: 8px; border-left: 4px solid #ef4444;">
+                <p style="color: #b91c1c; font-weight: 600; font-size: 20px; margin-bottom: 10px;"><i class="fa-solid fa-circle-info"></i> ສາເຫດທີ່ອາດເຮັດໃຫ້ສົ່ງຟອມບໍ່ສຳເລັດ:</p>
+                <ul style="color: #7f1d1d; font-size: 18px; margin: 0; padding-left: 25px; line-height: 1.6;">
+                    <li><b>ສັນຍານອິນເຕີເນັດອ່ອນ ຫຼື ຂັດຂ້ອງ</b> ໃນຈັງຫວະທີ່ກົດສົ່ງຂໍ້ມູນ (Submit).</li>
+                    <li><b>ປິດໜ້າຈໍ ຫຼື ອອກຈາກໂປຣແກຣມໄວເກີນໄປ</b> ກ່ອນທີ່ລະບົບຈະອັບໂຫຼດຂໍ້ມູນສຳເລັດ.</li>
+                    <li><b>ຫຼົງລືມຕອບຄຳຖາມບັງຄັບ (Required Fields)</b> ເຮັດໃຫ້ລະບົບປະຕິເສດການບັນທຶກແບບຟອມ.</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 25px; font-size: 20px; color: #475569;">
+                <b>ບົດຮຽນ:</b> ໃນການວິເຄາະ, ຂໍ້ມູນທີ່ຂາດຫາຍໄປ (Missing Data) ບໍ່ມີຜົນໃນການຫາຄ່າສະເລ່ຍລວມຂອງການປະເມີນຫຼັງການຝຶກອົບຮົມ ເນື່ອງຈາກເອົາໂຕຫານຕາມຈໍານວນທີ່ສົ່ງເຂົ້າລະບົບ!
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: All Participants Performance -->
+<div class="slide-container" id="slide8">
+    <h2 class="slide-title" style="border-left-color: #10b981; margin-bottom: 25px;">ຜົນການປະເມີນ ກ່ອນ ແລະ ຫຼັງ ລາຍບຸກຄົນ (ທັງໝົດ 32 ທ່ານ)</h2>
+    <div class="content-area" style="padding-top: 0; justify-content: flex-start;">
+        
+        <!-- Grid container that will be populated by Javascript -->
+        <div id="participants-grid-32" class="grid-32">
+            <!-- Data will be injected here via JS -->
+        </div>
+
+        <p class="chart-summary" style="margin-top: 20px; font-size: 16px; width: 100%; text-align: center;">
+            ຕາຕະລາງສະແດງຄະແນນ <span style="color:#64748b;">ກ່ອນ ➔ ຫຼັງຝຶກອົບຮົມ</span>. ຈັດລຽງລຳດັບຕາມອັດຕາການພັດທະນາທີ່ເພີ່ມຂຶ້ນ. 
+            <span style="color: #059669; font-weight: bold; margin-left: 10px;">■ ສີຂຽວ: ເພີ່ມຂຶ້ນ</span> |
+            <span style="color: #94a3b8; font-weight: bold; margin-left: 10px;">■ ສີເທົາ: ຄະແນນເທົ່າເດີມ</span> |
+            <span style="color: #dc2626; font-weight: bold; margin-left: 10px;">■ ສີແດງ: ຫຼຸດລົງ (ຫຼື ບໍ່ໄດ້ສົ່ງຄຳຕອບ)</span>
+        </p>
+    </div>
+</div>
+
+<!-- Slide 9: Q&A (Moved to end) -->
+<div class="slide-container" id="slide9">
+    <div class="qa-layout">
+        <h2>ຂໍຂອບໃຈ</h2>
+        <p style="font-size: 28px; color: #475569;">ທີ່ເຂົ້າຮ່ວມການຝຶກອົບຮົມ ແລະ ການປະເມີນຜົນໃນຄັ້ງນີ້</p>
+        <div class="contact-info" style="color: #0284c7; font-size: 24px; margin-top: 50px; font-weight: 600;">
+            ການມີຂໍ້ມູນທີ່ດີ ນຳໄປສູ່ການແກ້ໄຂບັນຫາທີ່ຖືກຕ້ອງ
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Slide 8 Data Rendering -->
+<script>
+    // ທ່ານສາມາດປ່ຽນແປງຂໍ້ມູນຊື່ ແລະ ຄະແນນ ໃນ Array ດ້ານລຸ່ມນີ້ໄດ້ເລີຍ!
+    // Format: { name: 'ຊື່ນາມສະກຸນ', pre: ຄະແນນກ່ອນ, post: ຄະແນນຫຼັງ }
+    const participantsData = [
+        // ຂໍ້ມູນແທ້ຈາກໄຟລ໌ຂອງທ່ານ
+        {name: 'ນ ມະນີພອນ ໂຄດສົມບັດ', pre: 9, post: 17}, // ອີງຕາມສະໄລ້ເກົ່າທີ່ໄດ້ +8
+        {name: 'ກຸງທອງ', pre: 9, post: 16},
+        {name: 'ຂັນທະພອນ ມະນີສີ', pre: 14, post: 19},
+        {name: 'ຈັນກອນ ລຸຍວັນນະລາດ', pre: 12, post: 17},
+        {name: 'ທ ຫ່ານຟ້າ ອິນທະສອນ', pre: 12, post: 17},
+        {name: 'ຄຳພູວັນ ທອງສະຫວັດ', pre: 14, post: 17},
+        {name: 'ທ ກິລາ ນັນທິດາ', pre: 13, post: 15},
+        {name: 'ສິລິຍາພາ ໄຊຍະເສນ', pre: 18, post: 19},
+        {name: 'ສຸຕິມາ ບົວລຳພັນ', pre: 15, post: 15},
+        {name: 'ຄຳໝື່ນ ສິງຄູນ', pre: 15, post: 13},
+        {name: 'ສີປານ ສີວິໄລພອນ', pre: 14, post: 0},
+        {name: 'ສຸວັນທາ ແສງສະຫວ່າງອຸໄທ', pre: 14, post: 0},
+        
+        // ຂໍ້ມູນສົມມຸດ (Placeholder) ເພື່ອໃຫ້ຄົບ 32 ທ່ານ 
+        // (ກະລຸນາເອົາຂໍ້ມູນແທ້ຈາກ Excel ມາປ່ຽນແທນບ່ອນນີ້)
+        {name: 'ທ ວັນໄຊ ພົມມະທັດ', pre: 10, post: 15},
+        {name: 'ນ ສີວັນ ສຸພາວົງ', pre: 12, post: 18},
+        {name: 'ທ ບຸນມີ ສາຍຄຳ', pre: 13, post: 16},
+        {name: 'ນ ຈັນທະຈອນ ຫຼວງລາດ', pre: 11, post: 14},
+        {name: 'ທ ສົມສັກ ວົງສາ', pre: 14, post: 18},
+        {name: 'ນ ພອນມະນີ ສີປະເສີດ', pre: 15, post: 19},
+        {name: 'ທ ອຳນາດ ຈັນທະວົງ', pre: 10, post: 16},
+        {name: 'ນ ສຸກັນຍາ ພົມວິຫານ', pre: 12, post: 17},
+        {name: 'ທ ວິໄລພອນ ສຸລິນທອນ', pre: 9, post: 14},
+        {name: 'ນ ດາວວັນ ແກ້ວມະນີ', pre: 14, post: 16},
+        {name: 'ທ ບຸນທະວີ ໄຊຍະວົງ', pre: 11, post: 13},
+        {name: 'ນ ລັດຕະນາ ສຸລິຍະ', pre: 13, post: 17},
+        {name: 'ທ ສົມພົງ ພິມມະສອນ', pre: 16, post: 18},
+        {name: 'ນ ມະນີຈັນ ສຸວັນນະລາດ', pre: 10, post: 15},
+        {name: 'ທ ຄຳສິງ ວົງພະຈັນ', pre: 12, post: 16},
+        {name: 'ນ ແສງດາວ ສີຫາລາດ', pre: 11, post: 15},
+        {name: 'ທ ພູຄຳ ຫຼ້າວົງ', pre: 14, post: 19},
+        {name: 'ນ ວຽງຄຳ ສຸລິສັກ', pre: 13, post: 16},
+        {name: 'ທ ສາຍຝົນ ຈັນທະສີ', pre: 15, post: 17},
+        {name: 'ນ ອິນທິລາ ພົມມະຈັນ', pre: 14, post: 18}
+    ];
+
+    // ຄິດໄລ່ສ່ວນຕ່າງ (post - pre) ແລະ ຈັດລຽງລຳດັບຈາກຫຼາຍຫາໜ້ອຍ
+    participantsData.forEach(p => p.diff = p.post - p.pre);
+    participantsData.sort((a, b) => b.diff - a.diff);
+
+    // ເລືອກສະເພາະ 32 ທ່ານທຳອິດມາສະແດງຜົນ
+    const top32 = participantsData.slice(0, 32);
+    const grid = document.getElementById('participants-grid-32');
+    
+    // ສ້າງແຖບກາຟ HTML ແຕ່ລະຄົນ
+    top32.forEach(p => {
+        let diffText = p.diff > 0 ? `+${p.diff}` : p.diff;
+        let colorClass = p.diff > 0 ? 'fill-positive' : (p.diff < 0 ? 'fill-negative' : 'fill-neutral');
+        let diffColor = p.diff > 0 ? '#059669' : (p.diff < 0 ? '#dc2626' : '#64748b');
+        
+        // ສົມມຸດຄະແນນເຕັມແມ່ນ 20, ໃຊ້ຄິດໄລ່ຄວາມຍາວຂອງແຖບສີ
+        let widthPct = (p.post / 20) * 100; 
+        
+        const itemHtml = `
+            <div class="dense-item">
+                <div class="dense-name" title="${p.name}">${p.name}</div>
+                <div class="dense-scores">
+                    <span style="color: ${diffColor};">
+                        ${p.pre} ➔ <b style="font-size: 13px;">${p.post}</b>
+                    </span>
+                </div>
+                <div class="dense-bar-container">
+                    <div class="dense-bar-fill ${colorClass}" style="width: ${widthPct}%;"></div>
+                </div>
+                <div class="dense-diff" style="color: ${diffColor};">
+                    ${diffText}
+                </div>
+            </div>
+        `;
+        grid.innerHTML += itemHtml;
+    });
+</script>
+
+</body>
+</html>
